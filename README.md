@@ -4,14 +4,28 @@
 
 ## 사용
 
-내 컴퓨터의 모든 프로젝트에 적용하려면 `~/.claude/CLAUDE.md`에 아래 한 줄을 둔다.
+이 기준은 나에게만 적용한다. 팀 저장소의 `AGENTS.md`나 `CLAUDE.md`에 넣으면 팀원의 AI에도 적용되므로 넣지 않는다. 대신 홈 디렉터리의 전역 설정으로 내 컴퓨터의 모든 프로젝트에 적용한다.
+
+먼저 이 저장소를 아래 경로에 clone한다. 아래 설정은 모두 이 경로를 가리킨다.
+
+```sh
+git clone https://github.com/jebiyeon02/ai-collaboration-rules.git ~/02_Work/05_Skills/ai-collaboration-rules
+```
+
+### Claude Code
+
+`~/.claude/CLAUDE.md`에 아래 한 줄을 둔다.
 
 ```
 @~/02_Work/05_Skills/ai-collaboration-rules/ai-collaboration-rules.md
 ```
 
-특정 프로젝트 저장소에 넣으려면 그 프로젝트 루트에서 실행한다.
+### Codex
+
+Codex는 `@` import를 읽지 않는다. `~/.codex/AGENTS.md`를 기준 파일의 심볼릭 링크로 만든다. 복사하지 않으므로 기준을 고치면 바로 반영된다.
 
 ```sh
-cat ~/02_Work/05_Skills/ai-collaboration-rules/ai-collaboration-rules.md >> AGENTS.md
+ln -sf ~/02_Work/05_Skills/ai-collaboration-rules/ai-collaboration-rules.md ~/.codex/AGENTS.md
 ```
+
+`~/.codex/AGENTS.md`에 이미 내용이 있으면 이 명령이 덮어쓴다. 먼저 내용을 확인한다.
